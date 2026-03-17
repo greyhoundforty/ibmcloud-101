@@ -97,47 +97,59 @@
     .style('font-family', "'IBM Plex Sans', sans-serif")
     .style('visibility', 'hidden');
 
+  const DURATION = 350; // ms for all transitions
+
   // ── Main render function ───────────────────────────────────
   function render() {
     tree(root);
 
     const descendants = root.descendants();
     const links       = root.links();
+    const t           = svg.transition().duration(DURATION);
 
     // ── Links ─────────────────────────────────────────────
+    const linkRadial = d3.linkRadial().angle(d => d.x).radius(d => d.y);
+
     const linkSel = linkGroup.selectAll('.link')
       .data(links, d => d.target._id);
 
     linkSel.enter()
       .append('path')
       .attr('class', 'link')
-      .merge(linkSel)
       .attr('stroke', d => branchColor(d.target))
-      .attr('d', d3.linkRadial()
-        .angle(d => d.x)
-        .radius(d => d.y));
+      .attr('stroke-opacity', 0)
+      .attr('d', linkRadial)
+      .merge(linkSel)
+      .transition(t)
+        .attr('stroke', d => branchColor(d.target))
+        .attr('stroke-opacity', 0.5)
+        .attr('d', linkRadial);
 
-    linkSel.exit().remove();
+    linkSel.exit()
+      .transition(t)
+        .attr('stroke-opacity', 0)
+        .remove();
 
     // ── Nodes ─────────────────────────────────────────────
     const nodeSel = nodeGroup.selectAll('.node')
       .data(descendants, d => d._id);
 
     const nodeEnter = nodeSel.enter()
-      .append('g');
+      .append('g')
+      .attr('opacity', 0)
+      .attr('transform', d => {
+        // Enter from parent position
+        const src = d.parent || d;
+        const [x, y] = radialPoint(src.x, src.y);
+        return `translate(${x},${y})`;
+      });
 
     nodeEnter.append('rect');
     nodeEnter.append('text');
 
     const nodeUpdate = nodeEnter.merge(nodeSel);
 
-    // Position
-    nodeUpdate.attr('transform', d => {
-      const [x, y] = radialPoint(d.x, d.y);
-      return `translate(${x},${y})`;
-    });
-
-    // Style each node
+    // Style each node (immediate — no transition on pill size/color)
     nodeUpdate.each(function (d) {
       const el     = d3.select(this);
       const isRoot = !d.parent;
@@ -166,7 +178,7 @@
         .style('font-weight', isRoot ? '600' : '400');
     });
 
-    // Rebuild class list (collapsed state may change on re-render)
+    // Rebuild class list
     nodeUpdate.attr('class', d => {
       const cls = ['node'];
       if (!d.parent) cls.push('root');
@@ -176,7 +188,18 @@
       return cls.join(' ');
     });
 
-    nodeSel.exit().remove();
+    // Animate position
+    nodeUpdate.transition(t)
+      .attr('opacity', 1)
+      .attr('transform', d => {
+        const [x, y] = radialPoint(d.x, d.y);
+        return `translate(${x},${y})`;
+      });
+
+    nodeSel.exit()
+      .transition(t)
+        .attr('opacity', 0)
+        .remove();
   }
 
   // ── Expand / collapse on single click ─────────────────────
