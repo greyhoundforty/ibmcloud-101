@@ -1,0 +1,6 @@
+# MkDocs generated site output — never commit this
+site/
+
+# Python virtualenv (if you create one)
+.venv/
+__pycache__/

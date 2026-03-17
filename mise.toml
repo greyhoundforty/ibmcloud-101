@@ -1,0 +1,56 @@
+# mise.toml — task runner config for the IBM Cloud 101 MkDocs site
+# Run tasks with: mise run <task>
+# List all tasks:  mise tasks
+
+[tools]
+python = "3.11"
+
+# ── MkDocs local dev ──────────────────────────────────────────────────────────
+
+[tasks.install]
+description = "Install MkDocs and theme dependencies"
+run = "pip install -r requirements.txt"
+
+[tasks.serve]
+description = "Serve the docs site locally with live-reload at http://127.0.0.1:8000"
+run = "mkdocs serve"
+
+[tasks.build]
+description = "Build the static site into ./site/"
+run = "mkdocs build"
+
+[tasks.clean]
+description = "Remove the generated ./site/ directory"
+run = "rm -rf site/"
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+# Set IMAGE_NAME in your shell or override on the CLI:
+#   IMAGE_NAME=private.us.icr.io/mynamespace/ibmcloud-101 mise run docker:build
+
+[tasks."docker:build"]
+description = "Build the Docker image (set IMAGE_NAME env var for a custom tag)"
+run = """
+IMAGE_NAME=${IMAGE_NAME:-ibmcloud-101:latest}
+echo "Building $IMAGE_NAME ..."
+docker build -t "$IMAGE_NAME" .
+"""
+
+[tasks."docker:run"]
+description = "Run the image locally at http://localhost:8080"
+run = """
+IMAGE_NAME=${IMAGE_NAME:-ibmcloud-101:latest}
+echo "Starting $IMAGE_NAME on http://localhost:8080 ..."
+docker run --rm -p 8080:8080 "$IMAGE_NAME"
+"""
+
+[tasks."docker:push"]
+description = "Push the image to a container registry (requires IMAGE_NAME to be set)"
+run = """
+if [ -z "$IMAGE_NAME" ]; then
+  echo "ERROR: IMAGE_NAME is not set."
+  echo "Example: IMAGE_NAME=private.us.icr.io/mynamespace/ibmcloud-101:latest mise run docker:push"
+  exit 1
+fi
+echo "Pushing $IMAGE_NAME ..."
+docker push "$IMAGE_NAME"
+"""

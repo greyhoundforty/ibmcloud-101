@@ -1,0 +1,6 @@
+# MkDocs core — pinned to 1.x; MkDocs 2.0 removed the readthedocs theme
+mkdocs>=1.6.0,<2.0
+
+# PyMdown Extensions — required for pymdownx.* markdown extensions in mkdocs.yml
+# (readthedocs theme is built into mkdocs; no extra theme package needed)
+pymdown-extensions>=10.0

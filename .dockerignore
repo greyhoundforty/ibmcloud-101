@@ -1,0 +1,24 @@
+# Exclude files that don't need to go into the Docker build context.
+# Keeping the context small speeds up `docker build`.
+
+# Generated site output — the builder stage re-generates this
+site/
+
+# Source mindmap files (not needed to build the site)
+IBM-Cloud-101.md
+IBM-Cloud-101.pdf
+
+# Git and tooling
+.git/
+.gitignore
+
+# Python virtualenvs if you create one locally
+.venv/
+__pycache__/
+*.pyc
+
+# macOS cruft
+.DS_Store
+
+# mise — only needed for local dev, not the Docker build
+mise.toml

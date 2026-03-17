@@ -1,0 +1,111 @@
+site_name: IBM Cloud 101
+site_description: A structured reference guide to IBM Cloud's core services
+site_author: Ryan
+docs_dir: docs
+
+# ── Theme ─────────────────────────────────────────────────────────────────────
+theme:
+  name: readthedocs
+  palette:
+    # Light mode
+    - scheme: default
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to dark mode
+    # Dark mode
+    - scheme: slate
+      primary: blue
+      accent: light blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to light mode
+  features:
+    - navigation.tabs          # top-level sections as tabs
+    - navigation.sections      # expand sections in left nav
+    - navigation.expand        # auto-expand active section
+    - navigation.top           # back-to-top button
+    - search.highlight         # highlight search terms on page
+    - content.tooltips         # inline tooltips
+
+# ── Plugins ───────────────────────────────────────────────────────────────────
+plugins:
+  - search
+
+# ── Markdown extensions ───────────────────────────────────────────────────────
+markdown_extensions:
+  - admonition               # !!! note / warning / tip blocks
+  - tables                   # markdown tables
+  - toc:
+      permalink: true        # anchor links on every heading
+  - pymdownx.superfences     # fenced code blocks with language tags
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - attr_list                # add HTML attributes to markdown elements
+  - md_in_html               # markdown inside HTML blocks
+
+# ── Navigation ────────────────────────────────────────────────────────────────
+nav:
+  - Home: index.md
+
+  - Infrastructure (IaaS):
+    - Overview: infrastructure/index.md
+    - x86:
+      - Overview: infrastructure/x86/index.md
+      - Classic IaaS (SoftLayer): infrastructure/x86/classic-iaas.md
+      - VPC (Virtual Private Cloud): infrastructure/x86/vpc.md
+      - VMware: infrastructure/x86/vmware.md
+      - OpenShift Virtualization: infrastructure/x86/openshift-virtualization.md
+    - Power Systems: infrastructure/power.md
+
+  - Containers:
+    - Overview: containers/index.md
+    - Kubernetes (IKS): containers/kubernetes.md
+    - OpenShift (ROKS): containers/openshift.md
+    - Code Engine (Serverless): containers/code-engine.md
+
+  - Observability:
+    - Overview: observability/index.md
+    - IBM Cloud Monitoring: observability/monitoring.md
+    - IBM Cloud Logging: observability/logging.md
+    - Activity Tracker / Routing: observability/activity-tracker.md
+
+  - Security:
+    - Overview: security/index.md
+    - Identity & Access Management: security/iam.md
+    - Security & Compliance Center: security/security-compliance-center.md
+    - Key Protect / HPCS: security/key-protect-hpcs.md
+    - Secrets Manager: security/secrets-manager.md
+
+  - watsonx:
+    - Overview: watsonx/index.md
+    - watsonx.ai: watsonx/ai.md
+    - watsonx.governance: watsonx/governance.md
+    - watsonx.data: watsonx/data.md
+
+  - Databases:
+    - Overview: databases/index.md
+    - Db2: databases/db2.md
+    - MySQL: databases/mysql.md
+    - Cloudant: databases/cloudant.md
+    - PostgreSQL: databases/postgres.md
+    - MongoDB: databases/mongodb.md
+    - Redis: databases/redis.md
+    - Elasticsearch: databases/elasticsearch.md
+
+  - Platform Automation:
+    - Overview: platform-automation/index.md
+    - Schematics: platform-automation/schematics.md
+    - IBM Cloud Projects: platform-automation/ibm-cloud-projects.md
+    - Deployable Architectures: platform-automation/deployable-architectures.md
+    - DevOps Pipelines: platform-automation/devops-pipelines.md
+
+  - Backup & Recovery:
+    - Overview: backup-recovery/index.md
+    - IBM Cloud Backup for Classic: backup-recovery/classic-backup.md
+    - IBM Cloud Backup: backup-recovery/ibm-cloud-backup.md
+    - VPC Backup Policies: backup-recovery/vpc-backup-policies.md
+    - Cobalt Iron: backup-recovery/cobalt-iron.md
+    - Veeam: backup-recovery/veeam.md
