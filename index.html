@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IBM Cloud 101</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="mindmap"></div>
+
+  <div id="popup" class="popup hidden" role="dialog" aria-modal="true">
+    <div class="popup-inner">
+      <button class="popup-close" aria-label="Close">&times;</button>
+      <h2 class="popup-title"></h2>
+      <p class="popup-description"></p>
+      <ul class="popup-links"></ul>
+    </div>
+  </div>
+
+  <button id="reset-btn" title="Reset view">&#8635;</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="data.js"></script>
+  <script src="mindmap.js"></script>
+</body>
+</html>
